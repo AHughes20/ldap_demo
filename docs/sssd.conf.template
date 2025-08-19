@@ -1,0 +1,12 @@
+[sssd]
+services = nss, pam
+domains = LAB
+
+[domain/LAB]
+id_provider = ldap
+auth_provider = ldap
+ldap_uri = ldap://192.168.1.11
+ldap_search_base = dc=lab,dc=prod
+ldap_default_bind_dn = cn=admin,dc=lab,dc-prod
+ldap_auth_disable_tls_never_use_in_production = true
+ldap_default_authtok = lpassword

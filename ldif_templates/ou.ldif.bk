@@ -1,0 +1,14 @@
+### 3. Create OU
+This organizational unit holds the users, groups, perms, etc of the Base DN
+ 
+   - Create <ou_name>.ldif
+```
+dn: ou=ou_name,dc=example,dc=com
+objectClass: top
+objectClass: organizationalUnit
+ou: ou_name
+```
+   - Add <ou_name>.ldif
+```
+ldapadd -x -D 'cn=admin,dc=example' -W -f <ou_name>.ldif
+```
